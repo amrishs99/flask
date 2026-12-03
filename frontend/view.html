@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Contacts | ContactHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Contact<span>Hub.</span></div>
+        <p class="menu-title">MAIN MENU</p>
+        <a href="/" class="nav-link">⌂ &nbsp; Dashboard</a>
+        <a href="/contact" class="nav-link">＋ &nbsp; Add Contact</a>
+        <a href="/view" class="nav-link active">▤ &nbsp; All Contacts</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h2>Contact Management</h2>
+            <div class="profile">Admin Account</div>
+        </div>
+
+        <div class="page-heading">
+            <h1>All Contacts</h1>
+            <p>Manage, update and delete your contact records.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>TOTAL CONTACTS</p>
+                <h2>{{ contacts|length }}</h2>
+            </div>
+            <div class="stat-card">
+                <p>MANAGEMENT</p>
+                <h2>Active</h2>
+            </div>
+            <div class="stat-card">
+                <p>STATUS</p>
+                <h2>Organized</h2>
+            </div>
+        </div>
+
+        <div class="card table-card">
+
+            <div class="table-header">
+                <div>
+                    <h3>Contact Directory</h3>
+                    <p style="font-size:12px;color:#8993a5;margin-top:6px">
+                        Your saved contact information
+                    </p>
+                </div>
+
+                <a href="/contact" class="btn btn-primary">
+                    + Add Contact
+                </a>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for c in contacts %}
+                        
+                    <tr>
+                        <td>
+                            <span class="id-badge">#{{ c._id}}</span>
+                        </td>
+
+                        <td><strong>{{ c.name }}</strong></td>
+                        <td>{{ c.email }}</td>
+                        <td>{{ c.mobile }}</td>
+
+                        <td>
+                            <div class="actions">
+                                <a href="{{url_for('edit',id=c._id)}}"class="btn btn-outline">
+                                    Edit
+                                </a>
+
+                                <form action="{{url_for('delete',id=c._id)}}"
+                                      method="POST"
+                                      onsubmit="return confirm('Are you sure you want to delete this contact?')">
+
+                                    <button type="submit"
+                                            class="btn btn-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="empty">
+                            <h3>No Contacts Found</h3>
+                            <p style="margin:10px 0 18px">
+                                Start by adding your first contact.
+                            </p>
+                            <a href="/contact" class="btn btn-primary">
+                                + Add First Contact
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+</body>
+</html>

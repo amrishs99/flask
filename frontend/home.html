@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | ContactHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Contact<span>Hub.</span></div>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="/" class="nav-link active">⌂ &nbsp; Dashboard</a>
+        <a href="/contact" class="nav-link">＋ &nbsp; Add Contact</a>
+        <a href="/view" class="nav-link">▤ &nbsp; All Contacts</a>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <h2>Dashboard</h2>
+            <div class="profile">Admin Account</div>
+        </div>
+
+        <section class="welcome">
+            <h1>Welcome to ContactHub 👋</h1>
+            <p>
+                Manage your contacts in one place.
+                Add new contacts, view information,
+                update records and keep everything organized.
+            </p>
+            <a href="/contact" class="btn btn-light">
+                + Add New Contact
+            </a>
+            <a href="/view" class="btn btn-primary">
+                View Contacts →
+            </a>
+        </section>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>CONTACT MANAGEMENT</p>
+                <h2>Simple</h2>
+            </div>
+            <div class="stat-card">
+                <p>RECORD CONTROL</p>
+                <h2>Secure*</h2>
+            </div>
+            <div class="stat-card">
+                <p>PLATFORM</p>
+                <h2>Flask</h2>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Quick Actions</h3>
+            <p style="color:#8993a5;margin:12px 0 20px;font-size:14px">
+                What would you like to do today?
+            </p>
+
+            <a href="/contact" class="btn btn-primary">
+                Create Contact
+            </a>
+
+            <a href="/view" class="btn btn-outline">
+                Manage Contacts
+            </a>
+        </div>
+    </main>
+</div>
+</body>
+</html>

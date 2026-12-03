@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Contact | ContactHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Contact<span>Hub.</span></div>
+        <p class="menu-title">MAIN MENU</p>
+        <a href="/" class="nav-link">⌂ &nbsp; Dashboard</a>
+        <a href="/contact" class="nav-link active">＋ &nbsp; Add Contact</a>
+        <a href="/view" class="nav-link">▤ &nbsp; All Contacts</a>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <h2>Add New Contact</h2>
+            <div class="profile">Admin Account</div>
+        </div>
+
+        <div class="page-heading">
+            <h1>Create Contact</h1>
+            <p>Add a new person's information to your contact list.</p>
+        </div>
+
+        <div class="card form-card">
+            <h3 style="margin-bottom:8px">Personal Information</h3>
+            <p style="color:#8993a5;font-size:13px;margin-bottom:28px">
+                Enter the contact details below.
+            </p>
+
+            <form action="/save" method="POST">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input class="form-control"
+                           type="text"
+                           name="name"
+                           placeholder="Enter full name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input class="form-control"
+                           type="email"
+                           name="email"
+                           placeholder="example@gmail.com"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input class="form-control"
+                           type="tel"
+                           name="mobile"
+                           placeholder="Enter mobile number"
+                           required>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">
+                        Save Contact →
+                    </button>
+
+                    <a href="/" class="btn btn-outline">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
